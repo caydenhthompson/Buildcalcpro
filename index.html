@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildCalc Pro - Construction Calculator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar for horizontal nav on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-30 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Clickable BuildCalc Pro Logo with Dropdown Menu -->
+            <div class="relative">
+                <button id="brandDropdownBtn" type="button" class="flex items-center gap-2.5 text-left hover:opacity-90 transition active:scale-95 focus:outline-none">
+                    <div class="bg-amber-500 text-slate-900 p-2 rounded-xl shadow-sm">
+                        <!-- Hardhat / Ruler Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/>
+                            <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/>
+                            <path d="M4 15v-3a6 6 0 0 1 6-6h0"/>
+                            <path d="M14 6h0a6 6 0 0 1 6 6v3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1">
+                            <h1 class="font-extrabold text-lg leading-tight tracking-tight text-white">BuildCalc <span class="text-amber-400">Pro</span></h1>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                        <p class="text-[11px] text-slate-400 font-medium">Tap to jump to any tool</p>
+                    </div>
+                </button>
+
+                <!-- Dropdown Menu -->
+                <div id="brandDropdownMenu" class="hidden absolute left-0 mt-2 w-56 bg-slate-800 border border-slate-600 rounded-2xl shadow-2xl py-2 z-50 max-h-[75vh] overflow-y-auto">
+                    <button onclick="selectTab('procalc')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>🧮</span> Pro Keypad (4065)
+                    </button>
+                    <button onclick="selectTab('aihelper')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>🤖</span> AI Helper (Camera)
+                    </button>
+                    <div class="border-t border-slate-700 my-1"></div>
+                    <button onclick="selectTab('concrete')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>🧱</span> Concrete Slab
+                    </button>
+                    <button onclick="selectTab('framing')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>🪵</span> Wall Framing
+                    </button>
+                    <button onclick="selectTab('flooring')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>🟦</span> Flooring & Tile
+                    </button>
+                    <button onclick="selectTab('paint')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>🎨</span> Paint
+                    </button>
+                    <button onclick="selectTab('roofing')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>🏠</span> Roofing
+                    </button>
+                    <button onclick="selectTab('civil')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>🚜</span> Civil Work
+                    </button>
+                    <button onclick="selectTab('plumbing')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>🚰</span> Plumbing
+                    </button>
+                    <button onclick="selectTab('electrical')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>⚡</span> Electrical
+                    </button>
+                    <button onclick="selectTab('converter')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-amber-400 flex items-center gap-2.5 transition">
+                        <span>📏</span> Unit Converter
+                    </button>
+                </div>
+            </div>
+            <button id="toggleSavedBtn" class="relative bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Saved</span>
+                <span id="savedCountBadge" class="bg-amber-500 text-slate-900 px-1.5 py-0.5 rounded-full text-[10px] font-bold">0</span>
+            </button>
+        </div>
+
+        <!-- Category Navigation Tabs -->
+        <nav class="max-w-4xl mx-auto px-2 pb-2 overflow-x-auto no-scrollbar flex gap-1.5">
+            <button data-tab="procalc" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>🧮</span> Pro Keypad
+            </button>
+            <button data-tab="aihelper" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>🤖</span> AI Helper
+            </button>
+            <button data-tab="concrete" class="tab-btn active flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-amber-500 text-slate-900">
+                <span>🧱</span> Concrete
+            </button>
+            <button data-tab="framing" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>🪵</span> Framing
+            </button>
+            <button data-tab="flooring" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>🟦</span> Flooring
+            </button>
+            <button data-tab="paint" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>🎨</span> Paint
+            </button>
+            <button data-tab="roofing" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>🏠</span> Roofing
+            </button>
+            <button data-tab="civil" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>🚜</span> Civil Work
+            </button>
+            <button data-tab="plumbing" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>🚰</span> Plumbing
+            </button>
+            <button data-tab="electrical" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>⚡</span> Electrical
+            </button>
+            <button data-tab="converter" class="tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-700/70 text-slate-300 hover:bg-slate-700">
+                <span>📏</span> Convert
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-4 space-y-4">
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold z-50 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="toastMsg">Saved to estimates!</span>
+        </div>
+
+        <!-- TAB 0: CONSTRUCTION MASTER PRO KEYPAD -->
+        <section id="tab-procalc" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-xl max-w-md mx-auto">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h2 class="text-sm font-extrabold text-white tracking-wide uppercase">BuildCalc <span class="text-amber-400">4065</span></h2>
+                        <p class="text-[10px] text-slate-400 font-medium">Feet-Inch-Fraction Keypad</p>
+                    </div>
+                    <span id="cm-unit-badge" class="text-[10px] bg-slate-900 text-amber-400 border border-slate-700 px-2 py-0.5 rounded-md font-bold">FT-IN-FRAC</span>
+                </div>
+
+                <!-- LCD Display -->
+                <div class="bg-slate-950 border-2 border-slate-700 rounded-xl p-3.5 mb-3 text-right shadow-inner">
+                    <div id="cm-history" class="text-[11px] text-slate-400 font-mono h-4 overflow-hidden truncate"></div>
+                    <div id="cm-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono tracking-tight min-h-[2.25rem] break-all">0' 0"</div>
+                    <div id="cm-subdisplay" class="text-[11px] text-slate-500 font-mono mt-0.5">0.000 ft • 0.00 in</div>
+                </div>
+
+                <!-- Top Function Row: Unit Keys -->
+                <div class="grid grid-cols-5 gap-1.5 mb-1.5">
+                    <button onclick="cmUnit('ft')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-lg text-xs transition active:scale-95 shadow">Feet</button>
+                    <button onclick="cmUnit('in')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-lg text-xs transition active:scale-95 shadow">Inch</button>
+                    <button onclick="cmSlash()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-lg text-xs transition active:scale-95 shadow">/</button>
+                    <button onclick="cmConvertMode()" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 rounded-lg text-[11px] transition active:scale-95 shadow">Conv</button>
+                    <button onclick="cmClearAll()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-lg text-xs transition active:scale-95 shadow">On/C</button>
+                </div>
+
+                <!-- Dimensional Quick Convert Row -->
+                <div class="grid grid-cols-4 gap-1.5 mb-2">
+                    <button onclick="cmQuickConv('yd')" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2 rounded-lg text-[11px] transition active:scale-95">Yards</button>
+                    <button onclick="cmQuickConv('sqft')" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2 rounded-lg text-[11px] transition active:scale-95">Sq Ft</button>
+                    <button onclick="cmQuickConv('cuyd')" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2 rounded-lg text-[11px] transition active:scale-95">Cu Yd</button>
+                    <button onclick="cmBackspace()" class="bg-slate-700 hover:bg-slate-600 text-amber-300 font-semibold py-2 rounded-lg text-[11px] transition active:scale-95">⌫ Del</button>
+                </div>
+
+                <!-- Main Numeric & Operator Pad -->
+                <div class="grid grid-cols-4 gap-1.5">
+                    <button onclick="cmDigit('7')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">7</button>
+                    <button onclick="cmDigit('8')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">8</button>
+                    <button onclick="cmDigit('9')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">9</button>
+                    <button onclick="cmOp('/')" class="bg-slate-700 hover:bg-slate-600 text-amber-400 font-extrabold py-3.5 rounded-xl text-lg transition active:scale-95">÷</button>
+
+                    <button onclick="cmDigit('4')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">4</button>
+                    <button onclick="cmDigit('5')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">5</button>
+                    <button onclick="cmDigit('6')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">6</button>
+                    <button onclick="cmOp('*')" class="bg-slate-700 hover:bg-slate-600 text-amber-400 font-extrabold py-3.5 rounded-xl text-lg transition active:scale-95">×</button>
+
+                    <button onclick="cmDigit('1')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">1</button>
+                    <button onclick="cmDigit('2')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">2</button>
+                    <button onclick="cmDigit('3')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">3</button>
+                    <button onclick="cmOp('-')" class="bg-slate-700 hover:bg-slate-600 text-amber-400 font-extrabold py-3.5 rounded-xl text-lg transition active:scale-95">−</button>
+
+                    <button onclick="cmDigit('0')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">0</button>
+                    <button onclick="cmDigit('.')" class="bg-slate-900 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-lg border border-slate-700 transition active:scale-95">.</button>
+                    <button onclick="cmEquals()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 rounded-xl text-lg transition active:scale-95 shadow">=</button>
+                    <button onclick="cmOp('+')" class="bg-slate-700 hover:bg-slate-600 text-amber-400 font-extrabold py-3.5 rounded-xl text-lg transition active:scale-95">+</button>
+                </div>
+
+                <!-- Helper Hint -->
+                <p class="text-[10px] text-slate-400 text-center mt-3">
+                    Example: <span class="text-slate-200 font-mono">12</span> <span class="text-amber-400">Feet</span> <span class="text-slate-200 font-mono">6</span> <span class="text-amber-400">Inch</span> <span class="text-slate-200 font-mono">3</span> <span class="text-amber-400">/</span> <span class="text-slate-200 font-mono">8</span> <span class="text-amber-400">+</span> <span class="text-slate-200 font-mono">4</span> <span class="text-amber-400">Feet</span> <span class="text-slate-200 font-mono">=</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- TAB 1: CONCRETE -->
+        <section id="tab-concrete" class="calc-section space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">🧱</span> Concrete Slab Calculator
+                    </h2>
+                    <span class="text-[11px] bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-medium">Cubic Yards & Bags</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Length (feet)</label>
+                        <input type="number" id="conc-length" value="20" min="0" step="0.1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Width (feet)</label>
+                        <input type="number" id="conc-width" value="10" min="0" step="0.1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Thickness / Depth (inches)</label>
+                        <input type="number" id="conc-depth" value="4" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Waste Factor (%)</label>
+                        <input type="number" id="conc-waste" value="10" min="0" max="50" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Concrete Results -->
+            <div class="bg-slate-800 rounded-2xl p-5 border border-amber-500/40 shadow-lg">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Cubic Yards</p>
+                        <p id="conc-res-yards" class="text-2xl font-extrabold text-amber-400 mt-0.5">0.00</p>
+                        <p class="text-[10px] text-slate-500">Ready-mix order</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Cubic Feet</p>
+                        <p id="conc-res-feet" class="text-2xl font-extrabold text-white mt-0.5">0.0</p>
+                        <p class="text-[10px] text-slate-500">Incl. waste</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">60 lb Bags</p>
+                        <p id="conc-res-60" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+                        <p class="text-[10px] text-slate-500">~0.45 cu ft/bag</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">80 lb Bags</p>
+                        <p id="conc-res-80" class="text-2xl font-extrabold text-sky-400 mt-0.5">0</p>
+                        <p class="text-[10px] text-slate-500">~0.60 cu ft/bag</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveEstimate('Concrete Slab')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Save Estimate
+                    </button>
+                    <button onclick="resetInputs(['conc-length','conc-width','conc-depth','conc-waste'], [20,10,4,10], calcConcrete)" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: FRAMING -->
+        <section id="tab-framing" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">🪵</span> Wall Framing Calculator
+                    </h2>
+                    <span class="text-[11px] bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-medium">Studs, Plates & Sheathing</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Wall Length (feet)</label>
+                        <input type="number" id="frame-length" value="24" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Wall Height (feet)</label>
+                        <input type="number" id="frame-height" value="8" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Stud Spacing (OC)</label>
+                        <select id="frame-spacing" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                            <option value="12">12" On Center</option>
+                            <option value="16" selected>16" On Center</option>
+                            <option value="24">24" On Center</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Doors / Windows</label>
+                        <input type="number" id="frame-openings" value="2" min="0" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-800 rounded-2xl p-5 border border-amber-500/40 shadow-lg">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Total Studs</p>
+                        <p id="frame-res-studs" class="text-2xl font-extrabold text-amber-400 mt-0.5">0</p>
+                        <p class="text-[10px] text-slate-500">Incl. openings</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Top/Bottom Plates</p>
+                        <p id="frame-res-plates" class="text-2xl font-extrabold text-white mt-0.5">0 ft</p>
+                        <p class="text-[10px] text-slate-500">Linear feet</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">4×8 Sheathing</p>
+                        <p id="frame-res-sheets" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+                        <p class="text-[10px] text-slate-500">Sheets needed</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Wall Area</p>
+                        <p id="frame-res-area" class="text-2xl font-extrabold text-sky-400 mt-0.5">0</p>
+                        <p class="text-[10px] text-slate-500">Sq ft</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveEstimate('Wall Framing')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Save Estimate
+                    </button>
+                    <button onclick="resetInputs(['frame-length','frame-height','frame-openings'], [24,8,2], calcFraming)" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: FLOORING -->
+        <section id="tab-flooring" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">🟦</span> Flooring & Tile Calculator
+                    </h2>
+                    <span class="text-[11px] bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-medium">Area & Box Count</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Room Length (feet)</label>
+                        <input type="number" id="floor-length" value="15" min="0" step="0.1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Room Width (feet)</label>
+                        <input type="number" id="floor-width" value="12" min="0" step="0.1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Sq Ft per Box</label>
+                        <input type="number" id="floor-box" value="20" min="1" step="0.5" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Waste Factor (%)</label>
+                        <input type="number" id="floor-waste" value="10" min="0" max="50" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-800 rounded-2xl p-5 border border-amber-500/40 shadow-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Net Room Area</p>
+                        <p id="floor-res-net" class="text-2xl font-extrabold text-white mt-0.5">0 sq ft</p>
+                        <p class="text-[10px] text-slate-500">Exact floor size</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Total with Waste</p>
+                        <p id="floor-res-total" class="text-2xl font-extrabold text-amber-400 mt-0.5">0 sq ft</p>
+                        <p class="text-[10px] text-slate-500">Recommended order</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Boxes Needed</p>
+                        <p id="floor-res-boxes" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+                        <p class="text-[10px] text-slate-500">Rounded up</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveEstimate('Flooring / Tile')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Save Estimate
+                    </button>
+                    <button onclick="resetInputs(['floor-length','floor-width','floor-box','floor-waste'], [15,12,20,10], calcFlooring)" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: PAINT -->
+        <section id="tab-paint" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">🎨</span> Paint Calculator
+                    </h2>
+                    <span class="text-[11px] bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-medium">~350 sq ft / gal</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Total Wall Area (sq ft)</label>
+                        <input type="number" id="paint-area" value="600" min="0" step="10" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Number of Coats</label>
+                        <input type="number" id="paint-coats" value="2" min="1" max="5" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Doors (-21 sq ft ea)</label>
+                        <input type="number" id="paint-doors" value="2" min="0" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Windows (-15 sq ft ea)</label>
+                        <input type="number" id="paint-windows" value="3" min="0" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-800 rounded-2xl p-5 border border-amber-500/40 shadow-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Paintable Area</p>
+                        <p id="paint-res-area" class="text-2xl font-extrabold text-white mt-0.5">0 sq ft</p>
+                        <p class="text-[10px] text-slate-500">After openings</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Exact Gallons</p>
+                        <p id="paint-res-gal" class="text-2xl font-extrabold text-amber-400 mt-0.5">0.00 gal</p>
+                        <p class="text-[10px] text-slate-500">Calculated amount</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Gallons to Buy</p>
+                        <p id="paint-res-buy" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0 gal</p>
+                        <p class="text-[10px] text-slate-500">Rounded up</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveEstimate('Paint')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Save Estimate
+                    </button>
+                    <button onclick="resetInputs(['paint-area','paint-coats','paint-doors','paint-windows'], [600,2,2,3], calcPaint)" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: ROOFING -->
+        <section id="tab-roofing" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">🏠</span> Roofing Calculator
+                    </h2>
+                    <span class="text-[11px] bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-medium">Squares & Bundles</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Roof Length (feet)</label>
+                        <input type="number" id="roof-length" value="40" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Roof Width (feet)</label>
+                        <input type="number" id="roof-width" value="25" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Pitch (rise / 12)</label>
+                        <select id="roof-pitch" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                            <option value="2">2/12 (Low)</option>
+                            <option value="4" selected>4/12 (Standard)</option>
+                            <option value="6">6/12 (Medium)</option>
+                            <option value="8">8/12 (Steep)</option>
+                            <option value="10">10/12 (Very Steep)</option>
+                            <option value="12">12/12 (45°)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Waste Factor (%)</label>
+                        <input type="number" id="roof-waste" value="10" min="0" max="50" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-800 rounded-2xl p-5 border border-amber-500/40 shadow-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Roof Surface Area</p>
+                        <p id="roof-res-area" class="text-2xl font-extrabold text-white mt-0.5">0 sq ft</p>
+                        <p class="text-[10px] text-slate-500">With pitch & waste</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Roofing Squares</p>
+                        <p id="roof-res-squares" class="text-2xl font-extrabold text-amber-400 mt-0.5">0.0</p>
+                        <p class="text-[10px] text-slate-500">100 sq ft / square</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Shingle Bundles</p>
+                        <p id="roof-res-bundles" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+                        <p class="text-[10px] text-slate-500">3 bundles / square</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveEstimate('Roofing')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Save Estimate
+                    </button>
+                    <button onclick="resetInputs(['roof-length','roof-width','roof-waste'], [40,25,10], calcRoofing)" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5B: CIVIL WORK -->
+        <section id="tab-civil" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">🚜</span> Earthwork & Excavation
+                    </h2>
+                    <span class="text-[11px] bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-medium">Bank vs Loose Yards</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Length (ft)</label>
+                        <input type="number" id="civil-length" value="40" min="0" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Width (ft)</label>
+                        <input type="number" id="civil-width" value="20" min="0" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Depth (ft)</label>
+                        <input type="number" id="civil-depth" value="4" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Swell Factor (%)</label>
+                        <select id="civil-swell" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                            <option value="12">Sand / Gravel (+12%)</option>
+                            <option value="25" selected>Common Earth (+25%)</option>
+                            <option value="35">Clay (+35%)</option>
+                            <option value="50">Blasted Rock (+50%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Truck Cap (cu yd)</label>
+                        <input type="number" id="civil-truck" value="12" min="1" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-800 rounded-2xl p-5 border border-amber-500/40 shadow-lg">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Bank Cu Yd</p>
+                        <p id="civil-res-bank" class="text-2xl font-extrabold text-white mt-0.5">0.00</p>
+                        <p class="text-[10px] text-slate-500">In-place volume</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Loose Cu Yd</p>
+                        <p id="civil-res-loose" class="text-2xl font-extrabold text-amber-400 mt-0.5">0.00</p>
+                        <p class="text-[10px] text-slate-500">After swell</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Truck Loads</p>
+                        <p id="civil-res-loads" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+                        <p class="text-[10px] text-slate-500">Rounded up</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Est. Tons</p>
+                        <p id="civil-res-tons" class="text-2xl font-extrabold text-sky-400 mt-0.5">0.0</p>
+                        <p class="text-[10px] text-slate-500">~1.4 tons / bank yd</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveEstimate('Civil Earthwork')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Save Estimate
+                    </button>
+                    <button onclick="resetInputs(['civil-length','civil-width','civil-depth','civil-truck'], [40,20,4,12], calcCivil)" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slope & Grade Sub-calculator -->
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2 mb-3">
+                    <span class="text-amber-400">📐</span> Slope & Grade Calculator
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Rise / Elevation Change (ft)</label>
+                        <input type="number" id="grade-rise" value="4" min="0" step="0.1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Run / Horizontal Distance (ft)</label>
+                        <input type="number" id="grade-run" value="100" min="0.1" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700 text-center">
+                        <p class="text-[11px] text-slate-400 font-medium">Grade (%)</p>
+                        <p id="grade-res-pct" class="text-xl font-extrabold text-amber-400 mt-0.5">4.00%</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700 text-center">
+                        <p class="text-[11px] text-slate-400 font-medium">Slope Ratio</p>
+                        <p id="grade-res-ratio" class="text-xl font-extrabold text-white mt-0.5">25.0:1</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700 text-center">
+                        <p class="text-[11px] text-slate-400 font-medium">Slope Length</p>
+                        <p id="grade-res-slope" class="text-xl font-extrabold text-emerald-400 mt-0.5">100.08 ft</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5C: PLUMBING -->
+        <section id="tab-plumbing" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">🚰</span> Plumbing Pipe Volume & Drain Slope
+                    </h2>
+                    <span class="text-[11px] bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-medium">Gallons & Fall</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Pipe Inside Diameter (in)</label>
+                        <select id="plumb-dia" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                            <option value="0.5">1/2"</option>
+                            <option value="0.75">3/4"</option>
+                            <option value="1">1"</option>
+                            <option value="1.5">1-1/2"</option>
+                            <option value="2" selected>2"</option>
+                            <option value="3">3"</option>
+                            <option value="4">4"</option>
+                            <option value="6">6"</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Pipe Length (feet)</label>
+                        <input type="number" id="plumb-len" value="50" min="0" step="1" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Drain Slope (in per ft)</label>
+                        <select id="plumb-slope" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                            <option value="0.125">1/8" per ft (1%)</option>
+                            <option value="0.25" selected>1/4" per ft (2% Standard)</option>
+                            <option value="0.5">1/2" per ft (4%)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 rounded-2xl p-5 border border-amber-500/40 shadow-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Pipe Volume</p>
+                        <p id="plumb-res-gal" class="text-2xl font-extrabold text-amber-400 mt-0.5">0.00 gal</p>
+                        <p class="text-[10px] text-slate-500">US Gallons capacity</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Total Drain Fall</p>
+                        <p id="plumb-res-fall" class="text-2xl font-extrabold text-white mt-0.5">0.00 in</p>
+                        <p class="text-[10px] text-slate-500">Elevation drop</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Water Weight</p>
+                        <p id="plumb-res-lbs" class="text-2xl font-extrabold text-sky-400 mt-0.5">0.0 lbs</p>
+                        <p class="text-[10px] text-slate-500">~8.34 lbs / gal</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveEstimate('Plumbing')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Save Estimate
+                    </button>
+                    <button onclick="resetInputs(['plumb-len'], [50], calcPlumbing)" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5D: ELECTRICAL -->
+        <section id="tab-electrical" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">⚡</span> Electrical Load & Voltage Drop
+                    </h2>
+                    <span class="text-[11px] bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-medium">Amps & Copper Wire</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Load Power (Watts)</label>
+                        <input type="number" id="elec-watts" value="1800" min="0" step="50" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Voltage (V)</label>
+                        <select id="elec-volts" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                            <option value="120" selected>120V (Standard)</option>
+                            <option value="240">240V (Heavy)</option>
+                            <option value="277">277V</option>
+                            <option value="480">480V</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Wire Run Length (feet, 1-way)</label>
+                        <input type="number" id="elec-len" value="75" min="0" step="5" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Copper Wire Size (AWG)</label>
+                        <select id="elec-awg" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base transition">
+                            <option value="14">14 AWG (15A)</option>
+                            <option value="12" selected>12 AWG (20A)</option>
+                            <option value="10">10 AWG (30A)</option>
+                            <option value="8">8 AWG (40A)</option>
+                            <option value="6">6 AWG (55A)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 rounded-2xl p-5 border border-amber-500/40 shadow-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Current Draw</p>
+                        <p id="elec-res-amps" class="text-2xl font-extrabold text-amber-400 mt-0.5">0.00 A</p>
+                        <p class="text-[10px] text-slate-500">Watts ÷ Volts</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Voltage Drop</p>
+                        <p id="elec-res-vdrop" class="text-2xl font-extrabold text-white mt-0.5">0.00 V</p>
+                        <p id="elec-res-vpct" class="text-[10px] text-emerald-400">0.00% (Good &lt; 3%)</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+                        <p class="text-[11px] text-slate-400 font-medium">Suggested Breaker</p>
+                        <p id="elec-res-breaker" class="text-2xl font-extrabold text-sky-400 mt-0.5">20 A</p>
+                        <p class="text-[10px] text-slate-500">125% continuous rule</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveEstimate('Electrical')" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Save Estimate
+                    </button>
+                    <button onclick="resetInputs(['elec-watts','elec-len'], [1800,75], calcElectrical)" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition active:scale-95">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5E: AI HELPER (CAMERA + Q&A) -->
+        <section id="tab-aihelper" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <span class="text-amber-400">🤖</span> AI Job Site Helper
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Snap a photo of plans, pipes, wiring, or framing and ask a question.</p>
+                    </div>
+                </div>
+
+                <!-- Image Picker / Camera -->
+                <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                    <label class="cursor-pointer bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center gap-2 transition active:scale-95 shadow">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <span>Take Photo / Upload Image</span>
+                        <input type="file" id="ai-image-input" accept="image/*" capture="environment" class="hidden" onchange="handleAiImageSelect(event)">
+                    </label>
+                    <button id="ai-clear-img-btn" onclick="clearAiImage()" class="hidden text-xs text-rose-400 hover:text-rose-300 font-semibold px-2 py-1">
+                        Remove Photo
+                    </button>
+                </div>
+
+                <!-- Preview -->
+                <div id="ai-image-preview-wrap" class="hidden relative max-w-xs rounded-xl overflow-hidden border border-slate-600 bg-slate-900">
+                    <img id="ai-image-preview" src="" alt="Uploaded job site photo" class="w-full h-auto max-h-60 object-contain">
+                </div>
+
+                <!-- Question Input -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-semibold text-slate-400">Your Question or Equation</label>
+                        <button type="button" onclick="insertAiToken('')" class="hidden"></button>
+                        <span class="text-[10px] text-slate-500">Tap keys to build feet-inch math</span>
+                    </div>
+
+                    <!-- Quick Equation Keys (Pro Keypad Style) -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="insertAiToken(`'`)" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/40 px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">ft (')</button>
+                        <button type="button" onclick="insertAiToken('&quot;')" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/40 px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">in (")</button>
+                        <button type="button" onclick="insertAiToken('/')" class="bg-slate-700 hover:bg-slate-600 text-amber-300 px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">/</button>
+                        <button type="button" onclick="insertAiToken(' + ')" class="bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">+</button>
+                        <button type="button" onclick="insertAiToken(' - ')" class="bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">−</button>
+                        <button type="button" onclick="insertAiToken(' × ')" class="bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">×</button>
+                        <button type="button" onclick="insertAiToken(' ÷ ')" class="bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">÷</button>
+                        <button type="button" onclick="insertAiToken(' ( ')" class="bg-slate-700 hover:bg-slate-600 text-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">(</button>
+                        <button type="button" onclick="insertAiToken(' ) ')" class="bg-slate-700 hover:bg-slate-600 text-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">)</button>
+                        <button type="button" onclick="insertAiToken(' = ')" class="bg-emerald-600/30 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 px-2.5 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">=</button>
+                    </div>
+
+                    <textarea id="ai-prompt" rows="3" placeholder="e.g., 12' 6&quot; 3/8 + 4' 9&quot; 1/2 = or ask a job site question..." class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-mono text-sm transition"></textarea>
+                </div>
+
+                <button id="ai-ask-btn" onclick="askAiHelper()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl text-sm transition active:scale-95 flex items-center justify-center gap-2 shadow">
+                    <span>Ask AI Helper</span>
+                </button>
+
+                <!-- AI Response Box -->
+                <div id="ai-response-box" class="hidden bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2">
+                    <p class="text-[11px] font-bold text-amber-400 uppercase tracking-wide">AI Answer</p>
+                    <div id="ai-response-text" class="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: UNIT CONVERTER -->
+        <section id="tab-converter" class="calc-section hidden space-y-4">
+            <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-lg">
+                <h2 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+                    <span class="text-amber-400">📏</span> Quick Measurement Converter
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Feet (ft)</label>
+                        <input type="number" id="conv-ft" value="10" step="any" oninput="convertLength('ft')" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Inches (in)</label>
+                        <input type="number" id="conv-in" value="120" step="any" oninput="convertLength('in')" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Meters (m)</label>
+                        <input type="number" id="conv-m" value="3.048" step="any" oninput="convertLength('m')" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Yards (yd)</label>
+                        <input type="number" id="conv-yd" value="3.333" step="any" oninput="convertLength('yd')" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:outline-none rounded-xl px-4 py-3 text-white font-semibold text-base">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Saved Estimates Drawer / Panel -->
+        <section id="savedPanel" class="hidden bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-xl space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                    <span class="text-amber-400">📋</span> Saved Job Site Estimates
+                </h3>
+                <button onclick="clearSaved()" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Clear All</button>
+            </div>
+            <div id="savedList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                <p class="text-xs text-slate-400 italic text-center py-4">No estimates saved yet. Click "Save Estimate" on any calculator.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-[11px] text-slate-500 border-t border-slate-800 mt-auto">
+        BuildCalc Pro • All estimates are approximations. Always verify before ordering materials.
+    </footer>
+
+    <script>
+        // --- State ---
+        let savedEstimates = [];
+
+        // --- Tab Switching ---
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.calc-section');
+        const brandDropdownBtn = document.getElementById('brandDropdownBtn');
+        const brandDropdownMenu = document.getElementById('brandDropdownMenu');
+
+        function selectTab(target) {
+            tabButtons.forEach(b => {
+                const isTarget = b.getAttribute('data-tab') === target;
+                b.classList.toggle('bg-amber-500', isTarget);
+                b.classList.toggle('text-slate-900', isTarget);
+                b.classList.toggle('bg-slate-700/70', !isTarget);
+                b.classList.toggle('text-slate-300', !isTarget);
+                if (isTarget) {
+                    b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            });
+
+            sections.forEach(sec => {
+                sec.classList.toggle('hidden', sec.id !== `tab-${target}`);
+            });
+
+            if (brandDropdownMenu) {
+                brandDropdownMenu.classList.add('hidden');
+            }
+        }
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => selectTab(btn.getAttribute('data-tab')));
+        });
+
+        // Toggle BuildCalc Pro dropdown menu
+        if (brandDropdownBtn && brandDropdownMenu) {
+            brandDropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                brandDropdownMenu.classList.toggle('hidden');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!brandDropdownBtn.contains(e.target) && !brandDropdownMenu.contains(e.target)) {
+                    brandDropdownMenu.classList.add('hidden');
+                }
+            });
+        }
+
+        // Helper: Show Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2000);
+        }
+
+        // Helper: Reset Inputs
+        function resetInputs(ids, values, callback) {
+            ids.forEach((id, i) => {
+                document.getElementById(id).value = values[i];
+            });
+            callback();
+        }
+
+        // --- 1. Concrete Calculator ---
+        function calcConcrete() {
+            const l = parseFloat(document.getElementById('conc-length').value) || 0;
+            const w = parseFloat(document.getElementById('conc-width').value) || 0;
+            const dInches = parseFloat(document.getElementById('conc-depth').value) || 0;
+            const waste = parseFloat(document.getElementById('conc-waste').value) || 0;
+
+            const dFeet = dInches / 12;
+            const rawCuFt = l * w * dFeet;
+            const totalCuFt = rawCuFt * (1 + waste / 100);
+            const cuYards = totalCuFt / 27;
+
+            const bags60 = Math.ceil(totalCuFt / 0.45);
+            const bags80 = Math.ceil(totalCuFt / 0.60);
+
+            document.getElementById('conc-res-yards').textContent = cuYards.toFixed(2);
+            document.getElementById('conc-res-feet').textContent = totalCuFt.toFixed(1);
+            document.getElementById('conc-res-60').textContent = bags60;
+            document.getElementById('conc-res-80').textContent = bags80;
+        }
+        ['conc-length', 'conc-width', 'conc-depth', 'conc-waste'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcConcrete);
+        });
+
+        // --- 2. Framing Calculator ---
+        function calcFraming() {
+            const l = parseFloat(document.getElementById('frame-length').value) || 0;
+            const h = parseFloat(document.getElementById('frame-height').value) || 0;
+            const spacingIn = parseFloat(document.getElementById('frame-spacing').value) || 16;
+            const openings = parseInt(document.getElementById('frame-openings').value) || 0;
+
+            const wallArea = l * h;
+            const studsBase = Math.ceil((l * 12) / spacingIn) + 1;
+            const extraStuds = openings * 3; // King + Jack studs approx
+            const totalStuds = l > 0 ? studsBase + extraStuds : 0;
+            const plates = l * 3; // Double top + single bottom plate
+            const sheets = Math.ceil(wallArea / 32); // 4x8 sheet = 32 sq ft
+
+            document.getElementById('frame-res-studs').textContent = totalStuds;
+            document.getElementById('frame-res-plates').textContent = `${plates.toFixed(0)} ft`;
+            document.getElementById('frame-res-sheets').textContent = sheets;
+            document.getElementById('frame-res-area').textContent = `${wallArea.toFixed(0)}`;
+        }
+        ['frame-length', 'frame-height', 'frame-spacing', 'frame-openings'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcFraming);
+        });
+
+        // --- 3. Flooring Calculator ---
+        function calcFlooring() {
+            const l = parseFloat(document.getElementById('floor-length').value) || 0;
+            const w = parseFloat(document.getElementById('floor-width').value) || 0;
+            const boxSqFt = parseFloat(document.getElementById('floor-box').value) || 20;
+            const waste = parseFloat(document.getElementById('floor-waste').value) || 0;
+
+            const netArea = l * w;
+            const totalArea = netArea * (1 + waste / 100);
+            const boxes = Math.ceil(totalArea / boxSqFt);
+
+            document.getElementById('floor-res-net').textContent = `${netArea.toFixed(0)} sq ft`;
+            document.getElementById('floor-res-total').textContent = `${totalArea.toFixed(0)} sq ft`;
+            document.getElementById('floor-res-boxes').textContent = boxes;
+        }
+        ['floor-length', 'floor-width', 'floor-box', 'floor-waste'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcFlooring);
+        });
+
+        // --- 4. Paint Calculator ---
+        function calcPaint() {
+            const area = parseFloat(document.getElementById('paint-area').value) || 0;
+            const coats = parseInt(document.getElementById('paint-coats').value) || 2;
+            const doors = parseInt(document.getElementById('paint-doors').value) || 0;
+            const windows = parseInt(document.getElementById('paint-windows').value) || 0;
+
+            const paintableArea = Math.max(0, area - (doors * 21) - (windows * 15));
+            const gallonsExact = (paintableArea * coats) / 350;
+            const gallonsBuy = Math.ceil(gallonsExact);
+
+            document.getElementById('paint-res-area').textContent = `${paintableArea.toFixed(0)} sq ft`;
+            document.getElementById('paint-res-gal').textContent = `${gallonsExact.toFixed(2)} gal`;
+            document.getElementById('paint-res-buy').textContent = `${gallonsBuy} gal`;
+        }
+        ['paint-area', 'paint-coats', 'paint-doors', 'paint-windows'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcPaint);
+        });
+
+        // --- 5. Roofing Calculator ---
+        function calcRoofing() {
+            const l = parseFloat(document.getElementById('roof-length').value) || 0;
+            const w = parseFloat(document.getElementById('roof-width').value) || 0;
+            const pitch = parseFloat(document.getElementById('roof-pitch').value) || 4;
+            const waste = parseFloat(document.getElementById('roof-waste').value) || 0;
+
+            // Pitch multiplier: sqrt(1 + (rise/12)^2)
+            const multiplier = Math.sqrt(1 + Math.pow(pitch / 12, 2));
+            const footprint = l * w;
+            const surfaceArea = footprint * multiplier * (1 + waste / 100);
+            const squares = surfaceArea / 100;
+            const bundles = Math.ceil(squares * 3);
+
+            document.getElementById('roof-res-area').textContent = `${surfaceArea.toFixed(0)} sq ft`;
+            document.getElementById('roof-res-squares').textContent = squares.toFixed(1);
+            document.getElementById('roof-res-bundles').textContent = bundles;
+        }
+        ['roof-length', 'roof-width', 'roof-pitch', 'roof-waste'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcRoofing);
+        });
+
+        // --- 5B. Civil Work Calculator ---
+        function calcCivil() {
+            const l = parseFloat(document.getElementById('civil-length').value) || 0;
+            const w = parseFloat(document.getElementById('civil-width').value) || 0;
+            const d = parseFloat(document.getElementById('civil-depth').value) || 0;
+            const swell = parseFloat(document.getElementById('civil-swell').value) || 0;
+            const truckCap = Math.max(1, parseFloat(document.getElementById('civil-truck').value) || 12);
+
+            const bankCuYd = (l * w * d) / 27;
+            const looseCuYd = bankCuYd * (1 + swell / 100);
+            const loads = Math.ceil(looseCuYd / truckCap);
+            const estTons = bankCuYd * 1.4;
+
+            document.getElementById('civil-res-bank').textContent = bankCuYd.toFixed(2);
+            document.getElementById('civil-res-loose').textContent = looseCuYd.toFixed(2);
+            document.getElementById('civil-res-loads').textContent = loads;
+            document.getElementById('civil-res-tons').textContent = estTons.toFixed(1);
+        }
+        ['civil-length', 'civil-width', 'civil-depth', 'civil-swell', 'civil-truck'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcCivil);
+        });
+
+        function calcGrade() {
+            const rise = parseFloat(document.getElementById('grade-rise').value) || 0;
+            const run = parseFloat(document.getElementById('grade-run').value) || 1;
+            const pct = (rise / run) * 100;
+            const ratio = rise > 0 ? `${(run / rise).toFixed(1)}:1` : 'Flat';
+            const slopeLen = Math.sqrt(rise * rise + run * run);
+
+            document.getElementById('grade-res-pct').textContent = `${pct.toFixed(2)}%`;
+            document.getElementById('grade-res-ratio').textContent = ratio;
+            document.getElementById('grade-res-slope').textContent = `${slopeLen.toFixed(2)} ft`;
+        }
+        ['grade-rise', 'grade-run'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcGrade);
+        });
+
+        // --- 5C. Plumbing Calculator ---
+        function calcPlumbing() {
+            const dia = parseFloat(document.getElementById('plumb-dia').value) || 2;
+            const len = parseFloat(document.getElementById('plumb-len').value) || 0;
+            const slope = parseFloat(document.getElementById('plumb-slope').value) || 0.25;
+
+            const radiusFt = (dia / 2) / 12;
+            const cuFt = Math.PI * radiusFt * radiusFt * len;
+            const gallons = cuFt * 7.48052;
+            const fallInches = len * slope;
+            const weightLbs = gallons * 8.34;
+
+            document.getElementById('plumb-res-gal').textContent = `${gallons.toFixed(2)} gal`;
+            document.getElementById('plumb-res-fall').textContent = `${fallInches.toFixed(2)} in`;
+            document.getElementById('plumb-res-lbs').textContent = `${weightLbs.toFixed(1)} lbs`;
+        }
+        ['plumb-dia', 'plumb-len', 'plumb-slope'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcPlumbing);
+        });
+
+        // --- 5D. Electrical Calculator ---
+        function calcElectrical() {
+            const watts = parseFloat(document.getElementById('elec-watts').value) || 0;
+            const volts = parseFloat(document.getElementById('elec-volts').value) || 120;
+            const len = parseFloat(document.getElementById('elec-len').value) || 0;
+            const awg = document.getElementById('elec-awg').value;
+
+            // Ohms per 1000 ft for copper wire (approx)
+            const resMap = { '14': 3.14, '12': 1.98, '10': 1.24, '8': 0.778, '6': 0.491 };
+            const rPer1000 = resMap[awg] || 1.98;
+
+            const amps = watts / volts;
+            const vDrop = 2 * amps * (len / 1000) * rPer1000;
+            const vPct = (vDrop / volts) * 100;
+
+            const minBreaker = amps * 1.25;
+            const stdBreakers = [15, 20, 30, 40, 50, 60, 70, 100, 125, 150, 200];
+            const breaker = stdBreakers.find(b => b >= minBreaker) || Math.ceil(minBreaker);
+
+            document.getElementById('elec-res-amps').textContent = `${amps.toFixed(2)} A`;
+            document.getElementById('elec-res-vdrop').textContent = `${vDrop.toFixed(2)} V`;
+            const pctEl = document.getElementById('elec-res-vpct');
+            pctEl.textContent = `${vPct.toFixed(2)}% ${vPct <= 3 ? '(Good < 3%)' : '(High > 3%)'}`;
+            pctEl.className = `text-[10px] ${vPct <= 3 ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('elec-res-breaker').textContent = `${breaker} A`;
+        }
+        ['elec-watts', 'elec-volts', 'elec-len', 'elec-awg'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcElectrical);
+        });
+
+        // --- 5E. AI Helper (Image + Text via Gemini API) ---
+        let aiImageBase64 = null;
+        let aiImageMime = 'image/jpeg';
+
+        function handleAiImageSelect(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            aiImageMime = file.type || 'image/jpeg';
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                aiImageBase64 = dataUrl.split(',')[1];
+                document.getElementById('ai-image-preview').src = dataUrl;
+                document.getElementById('ai-image-preview-wrap').classList.remove('hidden');
+                document.getElementById('ai-clear-img-btn').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearAiImage() {
+            aiImageBase64 = null;
+            document.getElementById('ai-image-input').value = '';
+            document.getElementById('ai-image-preview').src = '';
+            document.getElementById('ai-image-preview-wrap').classList.add('hidden');
+            document.getElementById('ai-clear-img-btn').classList.add('hidden');
+        }
+
+        // Insert quick equation tokens (like the Pro Keypad) into the AI Helper input
+        function insertAiToken(token) {
+            const textarea = document.getElementById('ai-prompt');
+            const start = textarea.selectionStart ?? textarea.value.length;
+            const end = textarea.selectionEnd ?? textarea.value.length;
+            textarea.value = textarea.value.slice(0, start) + token + textarea.value.slice(end);
+            textarea.focus();
+            const newPos = start + token.length;
+            textarea.setSelectionRange(newPos, newPos);
+        }
+
+        async function askAiHelper() {
+            const promptText = document.getElementById('ai-prompt').value.trim();
+            if (!promptText && !aiImageBase64) {
+                showToast('Please add a photo or type a question.');
+                return;
+            }
+            const btn = document.getElementById('ai-ask-btn');
+            const box = document.getElementById('ai-response-box');
+            const out = document.getElementById('ai-response-text');
+
+            btn.disabled = true;
+            btn.textContent = 'Analyzing...';
+            box.classList.remove('hidden');
+            out.textContent = 'Thinking...';
+
+            const parts = [{ text: promptText || 'Analyze this construction job site photo and explain any key details, materials, or tips.' }];
+            if (aiImageBase64) {
+                parts.push({
+                    inlineData: {
+                        mimeType: aiImageMime,
+                        data: aiImageBase64
+                    }
+                });
+            }
+
+            const payload = {
+                contents: [{ role: 'user', parts }],
+                systemInstruction: {
+                    parts: [{ text: 'You are an experienced, helpful construction foreman and trade advisor covering concrete, framing, civil work, plumbing, and electrical. Give clear, practical, safety-conscious answers.' }]
+                }
+            };
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                out.textContent = reply || 'Could not get an answer right now. Please try again.';
+            } catch (err) {
+                out.textContent = 'Error connecting to AI Helper. Please check your connection and try again.';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Ask AI Helper';
+            }
+        }
+
+        // --- 6. Length Converter ---
+        function convertLength(source) {
+            const ftInput = document.getElementById('conv-ft');
+            const inInput = document.getElementById('conv-in');
+            const mInput = document.getElementById('conv-m');
+            const ydInput = document.getElementById('conv-yd');
+
+            let ft = 0;
+            if (source === 'ft') ft = parseFloat(ftInput.value) || 0;
+            if (source === 'in') ft = (parseFloat(inInput.value) || 0) / 12;
+            if (source === 'm') ft = (parseFloat(mInput.value) || 0) / 0.3048;
+            if (source === 'yd') ft = (parseFloat(ydInput.value) || 0) * 3;
+
+            if (source !== 'ft') ftInput.value = parseFloat(ft.toFixed(4));
+            if (source !== 'in') inInput.value = parseFloat((ft * 12).toFixed(3));
+            if (source !== 'm') mInput.value = parseFloat((ft * 0.3048).toFixed(4));
+            if (source !== 'yd') ydInput.value = parseFloat((ft / 3).toFixed(4));
+        }
+
+        // --- Save Estimates ---
+        function saveEstimate(type) {
+            let summary = '';
+            if (type === 'Concrete Slab') {
+                const y = document.getElementById('conc-res-yards').textContent;
+                const b80 = document.getElementById('conc-res-80').textContent;
+                summary = `${y} cu yd (${b80} bags of 80 lb)`;
+            } else if (type === 'Wall Framing') {
+                const s = document.getElementById('frame-res-studs').textContent;
+                const p = document.getElementById('frame-res-plates').textContent;
+                summary = `${s} studs, ${p} plates`;
+            } else if (type === 'Flooring / Tile') {
+                const a = document.getElementById('floor-res-total').textContent;
+                const b = document.getElementById('floor-res-boxes').textContent;
+                summary = `${a} (${b} boxes)`;
+            } else if (type === 'Paint') {
+                const g = document.getElementById('paint-res-buy').textContent;
+                summary = `${g} recommended`;
+            } else if (type === 'Roofing') {
+                const sq = document.getElementById('roof-res-squares').textContent;
+                const bd = document.getElementById('roof-res-bundles').textContent;
+                summary = `${sq} squares (${bd} bundles)`;
+            } else if (type === 'Civil Earthwork') {
+                const loose = document.getElementById('civil-res-loose').textContent;
+                const loads = document.getElementById('civil-res-loads').textContent;
+                summary = `${loose} loose cu yd (${loads} truck loads)`;
+            } else if (type === 'Plumbing') {
+                const gal = document.getElementById('plumb-res-gal').textContent;
+                const fall = document.getElementById('plumb-res-fall').textContent;
+                summary = `${gal}, drain fall ${fall}`;
+            } else if (type === 'Electrical') {
+                const amps = document.getElementById('elec-res-amps').textContent;
+                const brk = document.getElementById('elec-res-breaker').textContent;
+                summary = `${amps} load (${brk} breaker)`;
+            }
+
+            savedEstimates.unshift({
+                id: Date.now(),
+                type,
+                summary,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+
+            renderSaved();
+            showToast(`Saved ${type} estimate!`);
+        }
+
+        function deleteEstimate(id) {
+            savedEstimates = savedEstimates.filter(e => e.id !== id);
+            renderSaved();
+        }
+
+        function clearSaved() {
+            savedEstimates = [];
+            renderSaved();
+        }
+
+        function renderSaved() {
+            document.getElementById('savedCountBadge').textContent = savedEstimates.length;
+            const list = document.getElementById('savedList');
+            if (savedEstimates.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-4">No estimates saved yet. Click "Save Estimate" on any calculator.</p>`;
+                return;
+            }
+            list.innerHTML = savedEstimates.map(item => `
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-amber-400">${item.type}</span>
+                            <span class="text-[10px] text-slate-500">${item.time}</span>
+                        </div>
+                        <p class="text-sm font-semibold text-white mt-0.5">${item.summary}</p>
+                    </div>
+                    <button onclick="deleteEstimate(${item.id})" class="text-slate-500 hover:text-rose-400 p-1.5 rounded-lg transition" title="Delete">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Initial Calculations on Load
+        window.onload = function () {
+            calcConcrete();
+            calcFraming();
+            calcFlooring();
+            calcPaint();
+            calcRoofing();
+            calcCivil();
+            calcGrade();
+            calcPlumbing();
+            calcElectrical();
+            cmUpdateDisplay();
+        };
+
+        // --- 7. Construction Master Pro (4065) Keypad Logic ---
+        let cmState = {
+            currentFt: 0,
+            currentIn: 0,
+            buffer: '',
+            fracMode: false,
+            fracNum: null,
+            storedInches: null,
+            pendingOp: null,
+            lastResultInches: 0,
+            displayDecimal: false,
+            historyText: '',
+            justEvaluated: false
+        };
+
+        function gcd(a, b) {
+            return b ? gcd(b, a % b) : a;
+        }
+
+        function formatFtInFrac(totalInches) {
+            const sign = totalInches < 0 ? '-' : '';
+            let absIn = Math.abs(totalInches);
+            const feet = Math.floor(absIn / 12);
+            let remIn = absIn - feet * 12;
+            let wholeIn = Math.floor(remIn);
+            let frac = remIn - wholeIn;
+            let sixteenths = Math.round(frac * 16);
+            if (sixteenths === 16) {
+                wholeIn += 1;
+                sixteenths = 0;
+            }
+            let finalFt = feet;
+            if (wholeIn === 12) {
+                finalFt += 1;
+                wholeIn = 0;
+            }
+            let fracStr = '';
+            if (sixteenths > 0) {
+                const d = gcd(sixteenths, 16);
+                fracStr = ` ${sixteenths / d}/${16 / d}`;
+            }
+            return `${sign}${finalFt}' ${wholeIn}"${fracStr}`;
+        }
+
+        function getCurrentEntryInches() {
+            let inches = cmState.currentFt * 12 + cmState.currentIn;
+            if (cmState.fracMode && cmState.fracNum !== null && cmState.buffer !== '') {
+                const denom = parseFloat(cmState.buffer);
+                if (denom > 0) inches += cmState.fracNum / denom;
+            } else if (cmState.buffer !== '') {
+                const val = parseFloat(cmState.buffer) || 0;
+                // If user only typed a number with no unit yet, treat as inches if in inch context, else feet if default
+                inches += (cmState.currentFt > 0 && cmState.currentIn === 0) ? val : val * 12;
+            }
+            return inches;
+        }
+
+        function cmUpdateDisplay(customText = null) {
+            const disp = document.getElementById('cm-display');
+            const sub = document.getElementById('cm-subdisplay');
+            const hist = document.getElementById('cm-history');
+            const badge = document.getElementById('cm-unit-badge');
+
+            hist.textContent = cmState.historyText;
+            badge.textContent = cmState.displayDecimal ? 'DECIMAL FT' : 'FT-IN-FRAC';
+
+            if (customText !== null) {
+                disp.textContent = customText;
+                return;
+            }
+
+            if (cmState.justEvaluated && cmState.buffer === '' && !cmState.fracMode) {
+                const totalIn = cmState.lastResultInches;
+                disp.textContent = cmState.displayDecimal
+                    ? `${(totalIn / 12).toFixed(3)} ft`
+                    : formatFtInFrac(totalIn);
+                sub.textContent = `${(totalIn / 12).toFixed(3)} ft • ${totalIn.toFixed(2)} in`;
+                return;
+            }
+
+            let parts = [];
+            if (cmState.currentFt !== 0) parts.push(`${cmState.currentFt}'`);
+            if (cmState.currentIn !== 0) parts.push(`${cmState.currentIn}"`);
+            if (cmState.fracMode && cmState.fracNum !== null) {
+                parts.push(`${cmState.fracNum}/${cmState.buffer || '_'}`);
+            } else if (cmState.buffer !== '') {
+                parts.push(cmState.buffer);
+            }
+            disp.textContent = parts.length ? parts.join(' ') : "0' 0\"";
+            const estIn = getCurrentEntryInches();
+            sub.textContent = `${(estIn / 12).toFixed(3)} ft • ${estIn.toFixed(2)} in`;
+        }
+
+        function cmDigit(d) {
+            if (cmState.justEvaluated && !cmState.pendingOp) {
+                cmState.currentFt = 0;
+                cmState.currentIn = 0;
+                cmState.justEvaluated = false;
+                cmState.historyText = '';
+            }
+            if (d === '.' && cmState.buffer.includes('.')) return;
+            cmState.buffer += d;
+            cmUpdateDisplay();
+        }
+
+        function cmUnit(u) {
+            if (cmState.buffer === '') return;
+            const val = parseFloat(cmState.buffer) || 0;
+            if (u === 'ft') {
+                cmState.currentFt += val;
+            } else if (u === 'in') {
+                cmState.currentIn += val;
+            }
+            cmState.buffer = '';
+            cmState.fracMode = false;
+            cmState.fracNum = null;
+            cmState.justEvaluated = false;
+            cmUpdateDisplay();
+        }
+
+        function cmSlash() {
+            if (cmState.buffer === '') return;
+            cmState.fracNum = parseFloat(cmState.buffer);
+            cmState.buffer = '';
+            cmState.fracMode = true;
+            cmUpdateDisplay();
+        }
+
+        function cmCompute(a, b, op) {
+            if (op === '+') return a + b;
+            if (op === '-') return a - b;
+            if (op === '*') return a * (b / 12); // scale by scalar feet when multiplying dimensions in quick pad
+            if (op === '/') return b !== 0 ? (a / (b / 12)) : 0;
+            return b;
+        }
+
+        function cmOp(op) {
+            const valIn = (cmState.justEvaluated && cmState.buffer === '' && cmState.currentFt === 0 && cmState.currentIn === 0)
+                ? cmState.lastResultInches
+                : getCurrentEntryInches();
+
+            if (cmState.storedInches !== null && cmState.pendingOp) {
+                cmState.storedInches = cmCompute(cmState.storedInches, valIn, cmState.pendingOp);
+            } else {
+                cmState.storedInches = valIn;
+            }
+            cmState.pendingOp = op;
+            const opSymbol = op === '*' ? '×' : op === '/' ? '÷' : op;
+            cmState.historyText = `${formatFtInFrac(cmState.storedInches)} ${opSymbol}`;
+            cmState.currentFt = 0;
+            cmState.currentIn = 0;
+            cmState.buffer = '';
+            cmState.fracMode = false;
+            cmState.fracNum = null;
+            cmState.justEvaluated = false;
+            cmUpdateDisplay();
+        }
+
+        function cmEquals() {
+            const rhsIn = getCurrentEntryInches();
+            let resultIn = rhsIn;
+            if (cmState.storedInches !== null && cmState.pendingOp) {
+                resultIn = cmCompute(cmState.storedInches, rhsIn, cmState.pendingOp);
+                const opSymbol = cmState.pendingOp === '*' ? '×' : cmState.pendingOp === '/' ? '÷' : cmState.pendingOp;
+                cmState.historyText = `${formatFtInFrac(cmState.storedInches)} ${opSymbol} ${formatFtInFrac(rhsIn)} =`;
+            } else {
+                cmState.historyText = '=';
+            }
+            cmState.lastResultInches = resultIn;
+            cmState.storedInches = null;
+            cmState.pendingOp = null;
+            cmState.currentFt = 0;
+            cmState.currentIn = 0;
+            cmState.buffer = '';
+            cmState.fracMode = false;
+            cmState.fracNum = null;
+            cmState.justEvaluated = true;
+            cmUpdateDisplay();
+        }
+
+        function cmConvertMode() {
+            cmState.displayDecimal = !cmState.displayDecimal;
+            cmUpdateDisplay();
+        }
+
+        function cmQuickConv(type) {
+            const baseIn = cmState.justEvaluated ? cmState.lastResultInches : getCurrentEntryInches();
+            const ft = baseIn / 12;
+            if (type === 'yd') {
+                cmUpdateDisplay(`${(ft / 3).toFixed(3)} yd`);
+            } else if (type === 'sqft') {
+                cmUpdateDisplay(`${(ft * ft).toFixed(2)} sq ft`);
+            } else if (type === 'cuyd') {
+                cmUpdateDisplay(`${((ft * ft * ft) / 27).toFixed(3)} cu yd`);
+            }
+        }
+
+        function cmBackspace() {
+            if (cmState.justEvaluated && cmState.buffer === '' && cmState.currentFt === 0 && cmState.currentIn === 0) {
+                cmClearAll();
+                return;
+            }
+            if (cmState.buffer.length > 0) {
+                cmState.buffer = cmState.buffer.slice(0, -1);
+            } else if (cmState.fracMode) {
+                cmState.fracMode = false;
+                cmState.buffer = cmState.fracNum !== null ? String(cmState.fracNum) : '';
+                cmState.fracNum = null;
+            } else if (cmState.currentIn !== 0) {
+                cmState.currentIn = 0;
+            } else if (cmState.currentFt !== 0) {
+                cmState.currentFt = 0;
+            } else if (cmState.pendingOp) {
+                cmState.pendingOp = null;
+                cmState.historyText = '';
+            }
+            cmUpdateDisplay();
+        }
+
+        function cmClearAll() {
+            cmState.currentFt = 0;
+            cmState.currentIn = 0;
+            cmState.buffer = '';
+            cmState.fracMode = false;
+            cmState.fracNum = null;
+            cmState.storedInches = null;
+            cmState.pendingOp = null;
+            cmState.lastResultInches = 0;
+            cmState.historyText = '';
+            cmState.justEvaluated = false;
+            cmUpdateDisplay();
+        }
+    </script>
+</body>
+</html>
