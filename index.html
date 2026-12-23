@@ -773,16 +773,22 @@
                         <h2 class="text-base font-bold text-white flex items-center gap-2">
                             <span class="text-amber-400">🤖</span> AI Job Site Helper
                         </h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Snap a photo of plans, pipes, wiring, or framing and ask a question.</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Snap a photo, pick from camera roll, or type a feet-inch equation</p>
                     </div>
+                    <span class="text-[11px] bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-medium">Gemini AI</span>
                 </div>
 
-                <!-- Image Picker / Camera -->
-                <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <!-- Image Picker / Camera & Camera Roll -->
+                <div class="flex flex-wrap gap-2.5 items-center">
                     <label class="cursor-pointer bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center gap-2 transition active:scale-95 shadow">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                        <span>Take Photo / Upload Image</span>
-                        <input type="file" id="ai-image-input" accept="image/*" capture="environment" class="hidden" onchange="handleAiImageSelect(event)">
+                        <span>Take Photo</span>
+                        <input type="file" id="ai-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleAiImageSelect(event)">
+                    </label>
+                    <label class="cursor-pointer bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center gap-2 transition active:scale-95 shadow border border-slate-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        <span>Choose from Photos</span>
+                        <input type="file" id="ai-gallery-input" accept="image/*" class="hidden" onchange="handleAiImageSelect(event)">
                     </label>
                     <button id="ai-clear-img-btn" onclick="clearAiImage()" class="hidden text-xs text-rose-400 hover:text-rose-300 font-semibold px-2 py-1">
                         Remove Photo
@@ -1159,7 +1165,10 @@
 
         function clearAiImage() {
             aiImageBase64 = null;
-            document.getElementById('ai-image-input').value = '';
+            const camInput = document.getElementById('ai-camera-input');
+            const galInput = document.getElementById('ai-gallery-input');
+            if (camInput) camInput.value = '';
+            if (galInput) galInput.value = '';
             document.getElementById('ai-image-preview').src = '';
             document.getElementById('ai-image-preview-wrap').classList.add('hidden');
             document.getElementById('ai-clear-img-btn').classList.add('hidden');
